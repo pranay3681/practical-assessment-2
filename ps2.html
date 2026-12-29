@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopSmart - Responsive E-Commerce Navigation Bar</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7fa;
+      color: #1a2b49;
+    }
+
+    /* Outer Container */
+    .page-wrapper {
+      max-width: 1100px;
+      margin: 20px auto;
+      background-color: #ffffff;
+      border: 3px solid #163a5f;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Top Brand Banner */
+    .top-banner {
+      background-color: #0b3963;
+      color: #ffffff;
+      padding: 14px 24px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .sub-banner {
+      background-color: #ffffff;
+      color: #556677;
+      padding: 8px 24px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #e1e8ef;
+    }
+
+    /* Sticky Header Wrapper */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    /* Main Navbar (Logo, Search, Cart) */
+    .main-navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #122b46;
+      color: #ffffff;
+      padding: 14px 28px;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 420px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .search-box input:focus {
+      box-shadow: 0 0 0 3px rgba(244, 168, 29, 0.5);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .nav-actions a {
+      color: #ffffff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 5px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-actions a:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #f4a81d;
+    }
+
+    .divider {
+      color: #6c829b;
+    }
+
+    /* Secondary Navigation Links */
+    .nav-links-bar {
+      background-color: #114b7a;
+      padding: 12px 24px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 5px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      background-color: #0b3963;
+      color: #f4a81d;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #dcecf9;
+      padding: 50px 60px;
+      gap: 40px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.6rem;
+      line-height: 1.2;
+      color: #0b3963;
+      margin-bottom: 12px;
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+      color: #4a607a;
+      margin-bottom: 24px;
+    }
+
+    .btn-shop {
+      display: inline-block;
+      background-color: #f4a81d;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 8px;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-shop:hover {
+      background-color: #d98e0b;
+      transform: translateY(-2px);
+    }
+
+    /* Shopping Bags Illustration */
+    .hero-bags {
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .bag {
+      position: relative;
+      width: 90px;
+      height: 105px;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .bag:hover {
+      transform: translateY(-6px);
+    }
+
+    .bag::before {
+      content: "";
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42px;
+      height: 26px;
+      border: 4px solid #163a5f;
+      border-bottom: none;
+      border-radius: 24px 24px 0 0;
+    }
+
+    .bag-yellow {
+      background-color: #f4a81d;
+    }
+
+    .bag-teal {
+      background-color: #0097b2;
+      margin-bottom: 18px;
+    }
+
+    .bag-coral {
+      background-color: #f16745;
+      height: 95px;
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 768px) {
+      .main-navbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+      }
+
+      .logo,
+      .nav-actions {
+        justify-content: center;
+      }
+
+      .search-box {
+        max-width: 100%;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 36px 24px;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .hero-bags {
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      .bag {
+        width: 70px;
+        height: 85px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Banner -->
+    <div class="top-banner">ShopSmart</div>
+    <div class="sub-banner">A responsive online shopping navigation layout.</div>
+
+    <!-- Navigation Header -->
+    <header>
+      <div class="main-navbar">
+        <a href="#" class="logo">🛍️ ShopSmart</a>
+
+        <div class="search-box">
+          <input type="text" placeholder="Search products..." aria-label="Search products" />
+        </div>
+
+        <div class="nav-actions">
+          <a href="#">🛒 Cart</a>
+          <span class="divider">|</span>
+          <a href="#" aria-label="Wishlist">♡</a>
+        </div>
+      </div>
+
+      <nav class="nav-links-bar">
+        <ul class="nav-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Products</a></li>
+          <li><a href="#">Categories</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Shop Smart.<br />Live Better.</h1>
+        <p>Discover products for everyday life.</p>
+        <a href="#" class="btn-shop">Shop Now</a>
+      </div>
+
+      <div class="hero-bags" aria-hidden="true">
+        <div class="bag bag-yellow"></div>
+        <div class="bag bag-teal"></div>
+        <div class="bag bag-coral"></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
